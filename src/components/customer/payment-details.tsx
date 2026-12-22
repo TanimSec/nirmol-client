@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/dashboard/page-header";
 import { Panel } from "@/components/dashboard/panel";
 import { PaymentStatusBadge } from "@/components/dashboard/status-badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatDateTime, formatDate, formatMoney } from "@/lib/format";
+import { formatFullDateTime, formatMoney } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 import type { Payment } from "@/types/payment";
 import { CheckPayment } from "./check-payment";
@@ -44,8 +44,8 @@ export function PaymentDetails() {
                 { label: "Transaction ID", value: <span className="tnum">{payment.tranId}</span> },
                 { label: "Bank transaction ID", value: payment.bankTranId },
                 { label: "Payment method", value: methodText(payment) },
-                { label: "Started", value: `${formatDate(payment.createdAt)} (${formatDateTime(payment.createdAt)})` },
-                { label: "Paid", value: payment.paidAt && `${formatDate(payment.paidAt)} (${formatDateTime(payment.paidAt)})` },
+                { label: "Started", value: formatFullDateTime(payment.createdAt) },
+                { label: "Paid", value: payment.paidAt && formatFullDateTime(payment.paidAt) },
                 { label: "What happened", value: payment.status === "FAILED" ? failureText(payment) : undefined },
                 {
                   label: "Review",
