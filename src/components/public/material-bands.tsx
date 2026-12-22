@@ -61,7 +61,7 @@ export function MaterialBands({ categories }: { categories: Category[] }) {
         size="icon"
         onClick={() => setPaused(!paused)}
         aria-label={paused ? "Play the moving belts" : "Pause the moving belts"}
-        className="absolute right-2 bottom-2 motion-reduce:hidden"
+        className="absolute bottom-2 left-2 motion-reduce:hidden"
       >
         {paused ? <PlayIcon /> : <PauseIcon />}
       </Button>
