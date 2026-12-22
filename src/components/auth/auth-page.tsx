@@ -13,10 +13,11 @@ export type AuthSearchParams = Promise<Record<string, string | string[] | undefi
 const single = (value: string | string[] | undefined) => (typeof value === "string" ? value : undefined);
 
 /** Google returns here with a code when something went wrong. */
-const googleError = (code: string) =>
-  /deactivated/i.test(code)
-    ? "This account is deactivated. Contact support."
-    : "Google login did not finish. Try again, or use your email.";
+function googleError(code: string) {
+  if (/deactivated/i.test(code)) return "This account is deactivated. Contact support.";
+  if (/not.linked/i.test(code)) return "This email already has a password. Log in with your email and password.";
+  return "Google login did not finish. Try again, or use your email.";
+}
 
 export async function AuthPage({ kind, searchParams }: { kind: "login" | "register"; searchParams: AuthSearchParams }) {
   const params = await searchParams;
