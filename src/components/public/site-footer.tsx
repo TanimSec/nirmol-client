@@ -85,7 +85,7 @@ export function SiteFooter({ categories }: { categories: Category[] }) {
         </div>
       </div>
       <div className="border-t">
-        <div className="wrap flex flex-col gap-x-8 gap-y-2 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center">
+        <div className="wrap flex flex-col gap-x-8 gap-y-2 pt-6 pb-24 text-sm text-muted-foreground sm:flex-row sm:items-center">
           <p className="sm:mr-auto">© 2026 {site.name}. All rights reserved.</p>
           <Link href="/privacy" className={linkClass}>
             Privacy Policy
