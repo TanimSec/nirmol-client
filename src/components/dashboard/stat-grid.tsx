@@ -10,7 +10,7 @@ export function StatGrid({ stats }: { stats: Stat[] }) {
       {stats.map((stat) => (
         <div key={stat.label} className="flex flex-col-reverse justify-end gap-1.5 bg-card p-4 sm:p-5">
           <dt className="text-[0.9375rem] leading-snug text-muted-foreground">{stat.label}</dt>
-          <dd className="tnum text-[1.75rem] leading-none font-semibold tracking-tight">{stat.value}</dd>
+          <dd className="tnum text-[1.375rem] leading-none font-semibold tracking-tight sm:text-[1.75rem]">{stat.value}</dd>
         </div>
       ))}
     </dl>
