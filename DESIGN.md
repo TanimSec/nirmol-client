@@ -1,14 +1,16 @@
 # Sorting Lines
 
-**Idea:** the interface is quiet ink on a cool ground. Colour belongs only to waste streams, and each stream keeps its colour on cards, forms, badges, receipts and charts.
+**Idea:** the interface is charcoal on warm cream with one forest green accent. Colour belongs only to waste streams, and each stream keeps its colour on cards, forms, badges, receipts and charts.
 
 **Colour**
-- Ground `#F6F8F7`, surface `#FFFFFF`, ink `#0F2A24`, muted ink `#4C625C`, line `#D9E1DE`.
-- Streams in fixed chart order: paper `#1F6FD6`, metal `#E8642A`, glass `#00A98A`, plastic `#EBA100`, e-waste `#D9608F`, organic `#1E7F22`. This order passes the colour-blind check; do not reorder or cycle it. A further stream uses graphite `#66736F`.
-- Stream colours are for marks and fills. Text stays in ink. A stream always shows its name beside its colour.
+- Ground `#FAF8F5`, surface `#FFFFFF`, wash `#F1EDE6`, line `#E2DCD1`.
+- Charcoal text `#1C1B18`, warm slate secondary text `#68655E`.
+- Forest green `#1E4D3B` is the only accent: primary buttons, links, focus, current item.
+- Streams in fixed chart order: paper `#1F6FD6`, metal `#E8642A`, glass `#00A98A`, plastic `#EBA100`, e-waste `#D9608F`, organic `#1E7F22`. This order passes the colour-blind check; do not reorder or cycle it. A further stream uses warm grey `#7A766D`.
+- Stream colours are for marks and fills. Text stays charcoal or slate. A stream always shows its name beside its colour.
 - Status colours are separate from streams and always carry a label.
 
-**Type:** Anek Latin, with Anek Bangla for ৳ and Bangla. Headings use weight 600 to 700 and a slightly narrow width. Numbers are tabular.
+**Type:** Inter for everything people read. IBM Plex Mono only for data: request numbers, weights, prices, transaction IDs. Anek Bangla is loaded for ৳ and Bangla only.
 
 **Shape:** 10px radius on controls and cards, full radius only on dots. Borders before shadows.
 
