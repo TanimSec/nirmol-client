@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { ChatAssistant } from "@/components/chat/chat-assistant";
 import { DashboardLoading } from "@/components/dashboard/dashboard-loading";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { requireRole } from "@/lib/session";
@@ -12,6 +13,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
   return (
     <Suspense fallback={<DashboardLoading />}>
       <CustomerShell>{children}</CustomerShell>
+      <ChatAssistant />
     </Suspense>
   );
 }

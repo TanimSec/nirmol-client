@@ -127,7 +127,7 @@ export function DashboardShell({ user, children }: { user: ShellUser; children: 
             <BellIcon />
           </Button>
         </header>
-        <main id="main" className="px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
+        <main id="main" className="px-4 pt-6 pb-24 sm:px-6 lg:px-10 lg:pt-9">
           {children}
         </main>
       </div>
