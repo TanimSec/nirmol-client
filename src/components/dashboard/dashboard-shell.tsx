@@ -70,9 +70,14 @@ export function DashboardShell({ user, children }: { user: ShellUser; children: 
   return (
     <div className="min-h-svh lg:grid lg:grid-cols-[16rem_1fr]">
       <aside className="sticky top-0 hidden h-svh flex-col border-r bg-card p-4 lg:flex">
-        <Link href="/" aria-label="Nirmol home" className="self-start rounded-md px-2 py-3">
-          <Logo />
-        </Link>
+        <div className="flex items-center justify-between">
+          <Link href="/" aria-label="Nirmol home" className="rounded-md px-2 py-3">
+            <Logo />
+          </Link>
+          <Button variant="ghost" size="icon" aria-label="Notifications">
+            <BellIcon />
+          </Button>
+        </div>
         <nav aria-label="Dashboard" className="mt-5">
           <ul className="space-y-1">
             {customerNav.map((item) => (
