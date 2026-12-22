@@ -7,7 +7,7 @@ const fill = (stream: StreamColor) => streamVar(stream);
 const art = {
   request: (
     <>
-      <rect x="42" y="10" width="56" height="100" rx="9" fill={paperFill} {...{ ...ink, fill: paperFill }} />
+      <rect x="42" y="10" width="56" height="100" rx="9" {...{ ...ink, fill: paperFill }} />
       <path d="M62 19h16" {...ink} />
       <rect x="51" y="32" width="17" height="17" rx="3" fill={fill("paper")} />
       <rect x="72" y="32" width="17" height="17" rx="3" fill={fill("plastic")} />
