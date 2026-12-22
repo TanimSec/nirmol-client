@@ -15,4 +15,11 @@ export const failureText = ({ failureReason }: Payment) => reasons[failureReason
 export const canRetry = ({ status, failureReason }: Payment) =>
   status === "FAILED" && failureReason !== "DUPLICATE" && failureReason !== "EXPIRED";
 
-export const methodText = ({ method, status }: Payment) => method ?? (status === "PAID" ? "SSLCommerz" : "None");
+/** SSLCommerz sends "BKASH-BKash" or "VISA-Dutch Bangla". A repeated name is shown once. */
+export function methodText({ method, status }: Pick<Payment, "method" | "status">) {
+  if (!method) return status === "PAID" ? "SSLCommerz" : "None";
+  const [type, ...rest] = method.split("-");
+  const bank = rest.join("-").trim();
+  if (!bank) return type;
+  return type.toLowerCase() === bank.toLowerCase() ? bank : `${type}, ${bank}`;
+}

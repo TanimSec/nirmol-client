@@ -1,5 +1,6 @@
 "use client";
 
+import { methodText } from "@/components/customer/payment-text";
 import { useState } from "react";
 import { ConfirmDialog } from "@/components/dashboard/confirm-dialog";
 import { DataTable, type Column } from "@/components/dashboard/data-table";
@@ -30,7 +31,7 @@ export function RequestPayments({ requestId }: { requestId: string }) {
   const columns: Column<Payment>[] = [
     { head: "Transaction ID", cell: (payment) => <span className="tnum break-all">{payment.tranId}</span> },
     { head: "Amount", cell: (payment) => <span className="tnum font-semibold">{formatMoney(payment.amount)}</span> },
-    { head: "Method", cell: (payment) => payment.method ?? "None" },
+    { head: "Method", cell: methodText },
     { head: "Time", cell: (payment) => formatDateTime(payment.paidAt ?? payment.createdAt) },
     {
       head: "Status",
