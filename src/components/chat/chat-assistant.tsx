@@ -41,9 +41,12 @@ export function ChatAssistant() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button size="lg" className="fixed right-4 bottom-4 z-30 shadow-lg sm:right-6 sm:bottom-6">
+        <Button
+          size="lg"
+          className="fixed right-4 bottom-4 z-30 shadow-lg max-sm:size-14 max-sm:rounded-full max-sm:p-0 sm:right-6 sm:bottom-6"
+        >
           <MessageCircleIcon className="size-5" />
-          Ask about waste
+          <span className="max-sm:sr-only">Ask about waste</span>
         </Button>
       </SheetTrigger>
       <SheetContent className="w-full gap-0 sm:max-w-md">
