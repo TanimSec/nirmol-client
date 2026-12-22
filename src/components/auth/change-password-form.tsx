@@ -37,6 +37,10 @@ export function ChangePasswordForm() {
       form.setError("currentPassword", { message: "This is not your current password" }, { shouldFocus: true });
       return;
     }
+    if (error?.code === "CREDENTIAL_ACCOUNT_NOT_FOUND") {
+      form.setError("root", { message: "You log in with Google, so this account has no password to change." });
+      return;
+    }
     if (error) {
       form.setError("root", { message: error.message || "The password was not changed. Please try again." });
       return;
