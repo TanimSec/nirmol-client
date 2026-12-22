@@ -1,6 +1,7 @@
 const money = new Intl.NumberFormat("en-BD", {
-  minimumFractionDigits: 0,
+  minimumFractionDigits: 2,
   maximumFractionDigits: 2,
+  trailingZeroDisplay: "stripIfInteger",
 });
 const weight = new Intl.NumberFormat("en-BD", { maximumFractionDigits: 2 });
 
