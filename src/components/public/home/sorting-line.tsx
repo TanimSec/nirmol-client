@@ -12,7 +12,11 @@ export function SortingLine() {
   const still = useReducedMotion();
 
   return (
-    <svg
+    <motion.svg
+      initial={still ? false : { clipPath: "inset(0 100% 0 0)" }}
+      whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
       viewBox={`0 0 ${WIDTH} 132`}
       preserveAspectRatio="none"
       aria-hidden="true"
@@ -22,20 +26,16 @@ export function SortingLine() {
         const bundled = 66 + (index - 2.5) * 7;
         const sorted = 66 + (index - 2.5) * 23;
         return (
-          <motion.path
+          <path
             key={stream}
             d={`M0 ${bundled}H${SPLIT}C${SPLIT + 90} ${bundled} ${SPLIT + 70} ${sorted} ${SPLIT + 170} ${sorted}H${WIDTH}`}
             fill="none"
             stroke={streamVar(stream)}
             strokeWidth="5"
             vectorEffect="non-scaling-stroke"
-            initial={still ? false : { pathLength: 0 }}
-            whileInView={{ pathLength: 1 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 1.6, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
           />
         );
       })}
-    </svg>
+    </motion.svg>
   );
 }
