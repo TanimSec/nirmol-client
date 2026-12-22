@@ -175,3 +175,23 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.band-line {
+  animation: band-line 700ms var(--ease-out-expo) backwards;
+}
+
+.band-photo {
+  animation: band-photo 900ms var(--ease-out-expo) backwards;
+}
+
+@keyframes band-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes band-photo {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
