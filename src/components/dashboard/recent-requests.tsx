@@ -18,7 +18,7 @@ const totalKg = (request: RequestSummary) =>
 function Fee({ request }: { request: RequestSummary }) {
   return (
     <>
-      <span className="tnum font-mono">{formatMoney(request.fee)}</span>
+      <span className="tnum font-semibold">{formatMoney(request.fee)}</span>
       {!request.isFinalFee && (
         <span className="block text-sm text-muted-foreground">estimate</span>
       )}
@@ -38,7 +38,7 @@ function Contents({ request }: { request: RequestSummary }) {
   );
 }
 
-const linkClass = "tnum font-mono text-sm font-medium text-forest underline-offset-4 hover:underline";
+const linkClass = "tnum text-sm font-medium text-forest underline-offset-4 hover:underline";
 
 export function RecentRequests({ requests }: { requests: RequestSummary[] }) {
   return (

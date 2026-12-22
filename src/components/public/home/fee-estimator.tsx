@@ -49,7 +49,7 @@ export function FeeEstimator({ categories }: { categories: Category[] }) {
                 />
                 <label htmlFor={`kg-${category.id}`} className="min-w-0 flex-1">
                   <span className="block font-medium">{category.name}</span>
-                  <span className="tnum block font-mono text-sm text-muted-foreground">
+                  <span className="tnum block text-sm text-muted-foreground">
                     {formatMoney(category.pricePerKg)}/kg
                   </span>
                 </label>
@@ -72,7 +72,7 @@ export function FeeEstimator({ categories }: { categories: Category[] }) {
                     step="any"
                     value={kg}
                     onChange={(event) => setWeight(category.id, event.target.valueAsNumber)}
-                    className="tnum h-11 w-16 [appearance:textfield] rounded-lg border border-input bg-card text-center font-mono [&::-webkit-inner-spin-button]:appearance-none"
+                    className="tnum h-11 w-16 [appearance:textfield] rounded-lg border border-input bg-card text-center [&::-webkit-inner-spin-button]:appearance-none"
                   />
                   <Button
                     variant="outline"
@@ -99,7 +99,7 @@ export function FeeEstimator({ categories }: { categories: Category[] }) {
               />
             ))}
           </div>
-          <dl className="tnum mt-5 space-y-2.5 font-mono text-sm">
+          <dl className="tnum mt-5 space-y-2.5 text-sm">
             {chosen.map((category) => (
               <div key={category.id} className="flex justify-between gap-4">
                 <dt>
@@ -117,7 +117,7 @@ export function FeeEstimator({ categories }: { categories: Category[] }) {
           </dl>
           <div className="mt-5 flex items-end justify-between gap-4 border-t pt-5" aria-live="polite">
             <p className="text-muted-foreground">{formatKg(totalKg)} in total</p>
-            <p className="tnum font-mono text-3xl font-medium tracking-tight">
+            <p className="tnum text-3xl font-medium tracking-tight">
               {formatMoney(estimateFee(chosen))}
             </p>
           </div>

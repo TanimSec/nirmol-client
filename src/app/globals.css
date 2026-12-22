@@ -92,7 +92,7 @@
   --color-bad-wash: var(--bad-wash);
 
   --font-sans: var(--font-inter), var(--font-anek-bangla), sans-serif;
-  --font-mono: var(--font-plex-mono), var(--font-anek-bangla), monospace;
+  --font-heading: var(--font-geist), var(--font-anek-bangla), sans-serif;
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: var(--radius);
@@ -121,6 +121,7 @@
   h1,
   h2,
   h3 {
+    font-family: var(--font-heading);
     font-weight: 600;
     letter-spacing: -0.028em;
     line-height: 1.1;

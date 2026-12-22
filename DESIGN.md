@@ -10,7 +10,7 @@
 - Stream colours are for marks and fills. Text stays charcoal or slate. A stream always shows its name beside its colour.
 - Status colours are separate from streams and always carry a label.
 
-**Type:** Inter for everything people read. IBM Plex Mono only for data: request numbers, weights, prices, transaction IDs. Anek Bangla is loaded for ৳ and Bangla only.
+**Type:** Geist for titles and the wordmark. Inter for body text and for highlighted data (prices, weights, request numbers), set with tabular figures and a heavier weight. Anek Bangla is loaded for ৳ and Bangla only.
 
 **Shape:** 10px radius on controls and cards, full radius only on dots. Borders before shadows.
 

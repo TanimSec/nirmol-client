@@ -18,7 +18,7 @@ export function StatusOverview({ counts }: { counts: Record<RequestStatus, numbe
               style={{ width: `${(counts[status] / max) * 100}%` }}
             />
           </span>
-          <span className="tnum text-right font-mono text-sm">{counts[status]}</span>
+          <span className="tnum text-right text-sm">{counts[status]}</span>
         </li>
       ))}
     </ul>

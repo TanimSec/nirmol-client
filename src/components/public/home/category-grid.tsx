@@ -21,7 +21,7 @@ function CategoryCard({ category }: { category: Category }) {
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-baseline justify-between gap-4">
           <h3 className="text-xl">{category.name}</h3>
-          <p className="tnum font-mono text-sm whitespace-nowrap">
+          <p className="tnum text-[0.9375rem] font-semibold whitespace-nowrap">
             {formatMoney(category.pricePerKg)}/kg
           </p>
         </div>

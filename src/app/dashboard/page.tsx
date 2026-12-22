@@ -27,8 +27,8 @@ export default function CustomerOverviewPage() {
           className="flex flex-col gap-4 rounded-lg bg-forest p-5 text-ground sm:flex-row sm:items-center sm:justify-between"
         >
           <p>
-            <span className="tnum font-mono">{unpaid.requestNumber}</span> has been weighed. The final
-            fee is <strong className="tnum font-mono">{formatMoney(unpaid.fee)}</strong>.
+            <span className="tnum font-semibold">{unpaid.requestNumber}</span> has been weighed. The final
+            fee is <strong className="tnum font-semibold">{formatMoney(unpaid.fee)}</strong>.
           </p>
           <Button asChild className="bg-ground text-ink hover:bg-white">
             <Link href={`/dashboard/requests/${unpaid.id}`}>Pay now</Link>
