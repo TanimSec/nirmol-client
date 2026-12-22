@@ -23,7 +23,7 @@ export function Hero({ categories }: { categories: Category[] }) {
           </div>
         </div>
       </div>
-      <div className="flex-1 md:min-h-72">
+      <div className="flex flex-1 md:min-h-72">
         <MaterialBands categories={categories} />
       </div>
     </section>
