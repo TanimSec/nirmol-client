@@ -60,9 +60,18 @@ const art = {
 
 export type StepArtName = keyof typeof art;
 
+/** Left edge of each drawing, so it lines up with the text under it. */
+const left: Record<StepArtName, number> = {
+  request: 40,
+  approve: 26,
+  collect: 16,
+  pay: 34,
+  recycle: 9,
+};
+
 export function StepArt({ name }: { name: StepArtName }) {
   return (
-    <svg viewBox="0 0 136 120" aria-hidden="true" className="h-28 w-auto">
+    <svg viewBox={`${left[name]} 0 122 120`} aria-hidden="true" className="h-28 w-auto">
       {art[name]}
     </svg>
   );
