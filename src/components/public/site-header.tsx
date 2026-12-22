@@ -49,7 +49,7 @@ export function SiteHeader({
                     href={link.href}
                     aria-current={current ? "page" : undefined}
                     className={cn(
-                      "rounded-md px-3 py-2.5 text-[0.9375rem] font-medium transition-colors hover:text-forest",
+                      "rounded-md px-2 py-2.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:text-forest lg:px-3",
                       current ? "text-forest" : "text-muted-foreground",
                     )}
                   >
