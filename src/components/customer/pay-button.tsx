@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FormMessage } from "@/components/forms/form-message";
 import { SubmitButton } from "@/components/forms/submit-button";
 import { messageOf, useSend } from "@/lib/use-api";
@@ -10,6 +10,13 @@ export function PayButton({ requestId, children }: { requestId: string; children
   const send = useSend();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
+
+  // The browser's Back button can restore this page exactly as it was left, with the button still busy.
+  useEffect(() => {
+    const restored = (event: PageTransitionEvent) => event.persisted && setBusy(false);
+    window.addEventListener("pageshow", restored);
+    return () => window.removeEventListener("pageshow", restored);
+  }, []);
 
   async function pay() {
     setBusy(true);
