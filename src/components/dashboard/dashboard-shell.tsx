@@ -1,20 +1,27 @@
 "use client";
 
-import { BellIcon, MenuIcon } from "lucide-react";
+import { LogOutIcon, MenuIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
+import { Avatar } from "@/components/account/avatar";
+import { logOut } from "@/components/account/log-out";
+import { UserMenu } from "@/components/account/user-menu";
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetClose,
   SheetContent,
+  SheetDescription,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { customerNav, type NavItem } from "./nav-items";
+import { homeFor, roleLabel } from "@/types/user";
+import { useUser } from "./dashboard-providers";
+import { navFor, type NavItem } from "./nav-items";
+import { NotificationBell } from "./notification-bell";
 
 function NavLink({
   item,
@@ -37,66 +44,49 @@ function NavLink({
   );
 }
 
-export interface ShellUser {
-  name: string;
-  roleLabel: string;
-}
-
-function UserSummary({ user }: { user: ShellUser }) {
-  const initials = user.name
-    .split(" ")
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join("");
-  return (
-    <div className="flex items-center gap-3">
-      <span
-        aria-hidden="true"
-        className="grid size-10 place-items-center rounded-full bg-forest-wash text-sm font-semibold text-forest"
-      >
-        {initials}
-      </span>
-      <div className="min-w-0 leading-tight">
-        <p className="truncate font-medium">{user.name}</p>
-        <p className="text-sm text-muted-foreground">{user.roleLabel}</p>
-      </div>
-    </div>
-  );
-}
-
-export function DashboardShell({ user, children }: { user: ShellUser; children: React.ReactNode }) {
+export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const user = useUser();
+  const items = navFor[user.role];
+  // A request's own page keeps "Requests" marked. The overview matches only itself.
+  const isCurrent = ({ href }: NavItem) =>
+    pathname === href || (href !== homeFor[user.role] && pathname.startsWith(`${href}/`));
 
   return (
     <div className="min-h-svh lg:grid lg:grid-cols-[16rem_1fr]">
-      <aside className="sticky top-0 hidden h-svh flex-col border-r bg-card p-4 lg:flex">
-        <div className="flex items-center justify-between">
-          <Link href="/" aria-label="Nirmol home" className="rounded-md px-2 py-3">
-            <Logo />
-          </Link>
-          <Button variant="ghost" size="icon" aria-label="Notifications">
-            <BellIcon />
-          </Button>
-        </div>
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-lg bg-forest px-4 py-3 text-ground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Skip to content
+      </a>
+      <aside className="sticky top-0 hidden h-svh flex-col overflow-y-auto border-r bg-card p-4 lg:flex">
+        <Link href="/" aria-label="Nirmol home" className="self-start rounded-md px-2 py-3">
+          <Logo />
+        </Link>
         <nav aria-label="Dashboard" className="mt-5">
           <ul className="space-y-1">
-            {customerNav.map((item) => (
+            {items.map((item) => (
               <li key={item.href}>
-                <NavLink item={item} current={pathname === item.href} />
+                <NavLink item={item} current={isCurrent(item)} />
               </li>
             ))}
           </ul>
         </nav>
-        <div className="mt-auto border-t px-2 pt-4">
-          <UserSummary user={user} />
-        </div>
+        <Button
+          variant="ghost"
+          className="mt-auto justify-start text-[0.9375rem] font-medium text-muted-foreground"
+          onClick={() => void logOut()}
+        >
+          <LogOutIcon /> Log out
+        </Button>
       </aside>
 
       <div className="min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-ground px-4 lg:hidden">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-ground px-4 sm:px-6 lg:px-10">
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" aria-label="Open dashboard menu">
+              <Button variant="outline" size="icon" className="lg:hidden" aria-label="Open dashboard menu">
                 <MenuIcon />
               </Button>
             </SheetTrigger>
@@ -105,29 +95,42 @@ export function DashboardShell({ user, children }: { user: ShellUser; children: 
                 <SheetTitle>
                   <Logo />
                 </SheetTitle>
+                <SheetDescription className="sr-only">Dashboard menu</SheetDescription>
               </SheetHeader>
-              <nav aria-label="Dashboard" className="p-3">
+              <nav aria-label="Dashboard" className="overflow-y-auto p-3">
                 <ul className="space-y-1">
-                  {customerNav.map((item) => (
+                  {items.map((item) => (
                     <li key={item.href}>
                       <SheetClose asChild>
-                        <NavLink item={item} current={pathname === item.href} />
+                        <NavLink item={item} current={isCurrent(item)} />
                       </SheetClose>
                     </li>
                   ))}
                 </ul>
               </nav>
-              <div className="mt-auto border-t p-4">
-                <UserSummary user={user} />
+              <div className="mt-auto space-y-3 border-t p-4">
+                <div className="flex items-center gap-3">
+                  <Avatar name={user.name} image={user.image} />
+                  <div className="min-w-0 leading-tight">
+                    <p className="truncate font-medium">{user.name}</p>
+                    <p className="text-sm text-muted-foreground">{roleLabel[user.role]}</p>
+                  </div>
+                </div>
+                <Button variant="outline" className="w-full" onClick={() => void logOut()}>
+                  <LogOutIcon /> Log out
+                </Button>
               </div>
             </SheetContent>
           </Sheet>
-          <Logo />
-          <Button variant="ghost" size="icon" className="ml-auto" aria-label="Notifications">
-            <BellIcon />
-          </Button>
+          <Link href="/" aria-label="Nirmol home" className="rounded-md lg:hidden">
+            <Logo />
+          </Link>
+          <NotificationBell className="ml-auto" />
+          <div className="hidden sm:block">
+            <UserMenu user={user} />
+          </div>
         </header>
-        <main id="main" className="px-4 pt-6 pb-24 sm:px-6 lg:px-10 lg:pt-9">
+        <main id="main" className="px-4 pt-6 pb-24 sm:px-6 lg:px-10 lg:pt-8">
           {children}
         </main>
       </div>
