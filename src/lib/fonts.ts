@@ -1,13 +1,12 @@
-import { Anek_Bangla, Anek_Latin } from "next/font/google";
+import { Anek_Bangla, IBM_Plex_Mono, Inter } from "next/font/google";
 
-export const anekLatin = Anek_Latin({
+export const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
+export const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-anek-latin",
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-mono",
 });
 
-export const anekBangla = Anek_Bangla({
-  subsets: ["bengali"],
-  axes: ["wdth"],
-  variable: "--font-anek-bangla",
-});
+/** Inter and Plex Mono have no taka sign or Bangla letters, so those glyphs fall through to this. */
+export const anekBangla = Anek_Bangla({ subsets: ["bengali"], variable: "--font-anek-bangla" });

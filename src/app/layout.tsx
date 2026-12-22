@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { anekBangla, anekLatin } from "@/lib/fonts";
+import { anekBangla, inter, plexMono } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f8f7",
+  themeColor: "#faf8f5",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${anekLatin.variable} ${anekBangla.variable} h-full antialiased`}
+      className={`${inter.variable} ${plexMono.variable} ${anekBangla.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
