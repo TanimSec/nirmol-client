@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import type { PaymentStatus, RequestStatus } from "@/types/request";
+import type { PaymentStatus, ProcessingStatus, RequestStatus } from "@/types/request";
 
 const tones = {
   neutral: "bg-wash text-ink",
@@ -30,7 +30,7 @@ const paymentBadges: Record<PaymentStatus, Badge> = {
   FAILED: { label: "Payment failed", tone: "bad" },
 };
 
-function StatusBadge({ label, tone }: Badge) {
+export function StatusBadge({ label, tone }: Badge) {
   return (
     <span
       className={cn(
@@ -52,3 +52,13 @@ export const PaymentStatusBadge = ({ status }: { status: PaymentStatus }) => (
 );
 
 export const requestStatusLabel = (status: RequestStatus) => requestBadges[status].label;
+
+export const ProcessingBadge = ({ status }: { status: ProcessingStatus }) =>
+  status === "PROCESSED" ? (
+    <StatusBadge label="Processed" tone="good" />
+  ) : (
+    <StatusBadge label="Pending" tone="neutral" />
+  );
+
+export const ActiveBadge = ({ isActive }: { isActive: boolean }) =>
+  isActive ? <StatusBadge label="Active" tone="good" /> : <StatusBadge label="Inactive" tone="neutral" />;
