@@ -1,9 +1,17 @@
+import { Suspense } from "react";
+import { DashboardLoading } from "@/components/dashboard/dashboard-loading";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { requireRole } from "@/lib/session";
+
+async function CustomerShell({ children }: { children: React.ReactNode }) {
+  const user = await requireRole("CUSTOMER");
+  return <DashboardShell user={{ name: user.name, roleLabel: "Customer" }}>{children}</DashboardShell>;
+}
 
 export default function CustomerLayout({ children }: { children: React.ReactNode }) {
   return (
-    <DashboardShell user={{ name: "Sample Customer", roleLabel: "Customer" }}>
-      {children}
-    </DashboardShell>
+    <Suspense fallback={<DashboardLoading />}>
+      <CustomerShell>{children}</CustomerShell>
+    </Suspense>
   );
 }
