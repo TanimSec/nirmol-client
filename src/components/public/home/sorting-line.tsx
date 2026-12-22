@@ -14,7 +14,7 @@ export function SortingLine() {
   return (
     // The wrapper is what gets observed: a fully clipped element never counts as in view.
     <motion.div
-      initial={still ? false : "hidden"}
+      initial="hidden"
       whileInView="shown"
       viewport={{ once: true, amount: 0.4 }}
     >
@@ -23,7 +23,7 @@ export function SortingLine() {
           hidden: { clipPath: "inset(0 100% 0 0)" },
           shown: { clipPath: "inset(0 0% 0 0)" },
         }}
-        transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: still ? 0 : 1.6, ease: [0.16, 1, 0.3, 1] }}
         viewBox={`0 0 ${WIDTH} 132`}
         preserveAspectRatio="none"
         aria-hidden="true"
