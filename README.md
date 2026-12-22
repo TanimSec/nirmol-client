@@ -4,7 +4,7 @@ Website and dashboards for Nirmol, a waste collection and recycling platform for
 
 The API lives in [nirmol-server](https://github.com/TanimSec/nirmol-server).
 
-**Status:** in development. The homepage and the customer overview still show sample data.
+**Status:** in development. Public pages, login, registration and the chat use live data. The customer overview still shows sample data.
 
 ## Built with
 
@@ -25,7 +25,7 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Development server on port 3000 |
-| `npm run build` | Production build |
+| `npm run build` | Production build. The API must be running, because public pages read categories and areas from it |
 | `npm run typecheck` | Type check |
 | `npm run lint` | Lint |
 
