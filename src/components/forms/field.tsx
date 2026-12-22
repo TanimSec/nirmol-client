@@ -7,20 +7,30 @@ export function Field({
   label,
   hint,
   error,
+  trailing,
   ...props
-}: { id: string; label: string; hint?: string; error?: string } & React.ComponentProps<typeof Input>) {
+}: {
+  id: string;
+  label: string;
+  hint?: string;
+  error?: string;
+  trailing?: React.ReactNode;
+} & React.ComponentProps<typeof Input>) {
   const note = error ?? hint;
   return (
     <div className="space-y-2">
       <Label htmlFor={id} className="text-[0.9375rem]">
         {label}
       </Label>
-      <Input
-        id={id}
-        aria-invalid={Boolean(error)}
-        aria-describedby={note ? `${id}-note` : undefined}
-        {...props}
-      />
+      <div className="relative">
+        <Input
+          id={id}
+          aria-invalid={Boolean(error)}
+          aria-describedby={note ? `${id}-note` : undefined}
+          {...props}
+        />
+        {trailing}
+      </div>
       {note && (
         <p id={`${id}-note`} className={error ? "text-sm text-bad" : "text-sm text-muted-foreground"}>
           {note}
