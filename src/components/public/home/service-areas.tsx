@@ -15,6 +15,9 @@ export function ServiceAreas({ areas }: { areas: Area[] }) {
           </p>
         </div>
         <div className="grid gap-10 sm:grid-cols-2">
+          {areas.length === 0 && (
+            <p className="text-muted-foreground">Our first areas open soon. Please check again.</p>
+          )}
           {[...byCity].map(([city, cityAreas]) => (
             <div key={city}>
               <h3 className="border-b pb-3 text-base text-muted-foreground">{city}</h3>

@@ -16,3 +16,15 @@ export const homeFor: Record<Role, string> = {
   OPERATOR: "/operator/dashboard",
   ADMIN: "/admin/dashboard",
 };
+
+export const profileFor: Record<Role, string> = {
+  CUSTOMER: "/dashboard/profile",
+  OPERATOR: "/operator/profile",
+  ADMIN: "/admin/profile",
+};
+
+export const roleLabel: Record<Role, string> = {
+  CUSTOMER: "Customer",
+  OPERATOR: "Operator",
+  ADMIN: "Admin",
+};

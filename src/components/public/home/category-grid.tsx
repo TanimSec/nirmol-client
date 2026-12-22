@@ -51,6 +51,11 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
           separately.
         </p>
       </div>
+      {categories.length === 0 && (
+        <p className="border-t pt-6 text-muted-foreground">
+          We are updating our categories. Please check again soon.
+        </p>
+      )}
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map((category) => (
           <CategoryCard key={category.id} category={category} />

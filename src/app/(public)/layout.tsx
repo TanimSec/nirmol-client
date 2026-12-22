@@ -1,8 +1,12 @@
+import { Suspense } from "react";
+import { ChatAssistant } from "@/components/chat/chat-assistant";
+import { HeaderAccount, HeaderAccountMobile } from "@/components/public/header-account";
 import { SiteFooter } from "@/components/public/site-footer";
 import { SiteHeader } from "@/components/public/site-header";
-import { sampleCategories } from "@/sample/catalog";
+import { Skeleton } from "@/components/ui/skeleton";
+import { getCategories } from "@/lib/catalog";
 
-export default function PublicLayout({ children }: { children: React.ReactNode }) {
+export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <a
@@ -11,9 +15,21 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       >
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader
+        account={
+          <Suspense fallback={<Skeleton className="h-11 w-44" />}>
+            <HeaderAccount />
+          </Suspense>
+        }
+        mobileAccount={
+          <Suspense fallback={<Skeleton className="h-13 w-full" />}>
+            <HeaderAccountMobile />
+          </Suspense>
+        }
+      />
       <main id="main">{children}</main>
-      <SiteFooter categories={sampleCategories} />
+      <SiteFooter categories={await getCategories()} />
+      <ChatAssistant />
     </>
   );
 }

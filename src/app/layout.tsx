@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { anekBangla, geist, inter } from "@/lib/fonts";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,7 +22,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geist.variable} ${inter.variable} ${anekBangla.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">{children}
+        <Toaster position="top-center" theme="light" richColors />
+      </body>
     </html>
   );
 }

@@ -57,7 +57,7 @@ export function SiteFooter({ categories }: { categories: Category[] }) {
           </ul>
         </nav>
 
-        <nav aria-label="Waste categories">
+        <nav aria-label="Waste categories" hidden={categories.length === 0}>
           <h2 className="mb-3 text-base">Waste categories</h2>
           <ul>
             {categories.slice(0, 6).map((category) => (

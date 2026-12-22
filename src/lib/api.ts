@@ -46,13 +46,17 @@ interface ApiResponse<T, M> {
 
 export async function api<T, M = undefined>(
   path: string,
-  { body, ...options }: Omit<RequestInit, "body"> & { body?: unknown } = {},
+  {
+    body,
+    isPublic = false,
+    ...options
+  }: Omit<RequestInit, "body"> & { body?: unknown; isPublic?: boolean } = {},
 ): Promise<ApiResponse<T, M>> {
   const isForm = body instanceof FormData;
 
   const send = async () => {
     const headers = new Headers(options.headers);
-    const value = await getToken();
+    const value = isPublic ? undefined : await getToken();
     if (value) headers.set("Authorization", `Bearer ${value}`);
     if (body !== undefined && !isForm) headers.set("Content-Type", "application/json");
     return fetch(`${API_URL}/api${path}`, {
@@ -65,7 +69,7 @@ export async function api<T, M = undefined>(
   let response: Response;
   try {
     response = await send();
-    if (response.status === 401) {
+    if (response.status === 401 && !isPublic) {
       clearToken();
       response = await send();
     }

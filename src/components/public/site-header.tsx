@@ -22,7 +22,14 @@ const links = [
   { href: "/waste-categories", label: "Categories" },
 ];
 
-export function SiteHeader() {
+/** The account parts depend on the login, so the server passes them in while the rest is static. */
+export function SiteHeader({
+  account,
+  mobileAccount,
+}: {
+  account: React.ReactNode;
+  mobileAccount: React.ReactNode;
+}) {
   const pathname = usePathname();
 
   return (
@@ -55,12 +62,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto hidden items-center gap-2 md:flex">
-          <Button asChild variant="ghost">
-            <Link href="/login">Log in</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/register">Register</Link>
-          </Button>
+          {account}
         </div>
 
         <Sheet>
@@ -85,18 +87,7 @@ export function SiteHeader() {
                   </Link>
                 </SheetClose>
               ))}
-              <div className="mt-6 grid gap-3">
-                <SheetClose asChild>
-                  <Button asChild size="lg">
-                    <Link href="/register">Register</Link>
-                  </Button>
-                </SheetClose>
-                <SheetClose asChild>
-                  <Button asChild size="lg" variant="outline">
-                    <Link href="/login">Log in</Link>
-                  </Button>
-                </SheetClose>
-              </div>
+              <div className="mt-6 grid gap-3">{mobileAccount}</div>
             </nav>
           </SheetContent>
         </Sheet>
