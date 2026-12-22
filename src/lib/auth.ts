@@ -36,7 +36,9 @@ export const auth = betterAuth({
   // Profiles change only through Express, which validates them.
   disabledPaths: ["/update-user"],
   // Kept in the database because each serverless instance has its own memory.
-  rateLimit: { storage: "database" },
+  // Every page load asks for a token with a valid session. The default counter only resets after
+  // 10 quiet seconds, so people who share one address would lock each other out.
+  rateLimit: { storage: "database", customRules: { "/token": false } },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path === "/sign-up/email") {
