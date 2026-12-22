@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
+/* Light theme only: dark styles inside shadcn components must not follow the system setting. */
+@custom-variant dark (&:is(.dark *));
+
 :root {
+  color-scheme: light;
   --ground: #faf8f5;
   --surface: #ffffff;
   --ink: #1c1b18;
