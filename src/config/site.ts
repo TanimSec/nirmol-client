@@ -1,11 +1,11 @@
-/** Contact details shown in the footer. Replace with the real ones before launch. */
+/** Contact details shown in the footer. The social links are still placeholders. */
 export const site = {
   name: "Nirmol",
   nameBangla: "নির্মল",
   description:
     "Waste collection and recycling for homes and businesses in Dhaka. You pay for the weight we collect.",
-  email: "support@nirmol.example",
-  phone: "+880 1700-000000",
+  email: "info@nirmolbd.com",
+  phone: "+880 1873-921034",
   address: "Dhaka, Bangladesh",
   social: [
     { name: "Facebook", href: "https://www.facebook.com" },
