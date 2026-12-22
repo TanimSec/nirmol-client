@@ -10,6 +10,17 @@ const nextConfig: NextConfig = {
     ],
   },
   partialPrefetching: true,
+  headers: async () => [
+    {
+      source: "/:path*",
+      headers: [
+        // No other site may show these pages in a frame and trick someone into clicking.
+        { key: "X-Frame-Options", value: "DENY" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      ],
+    },
+  ],
   turbopack: {
     rules: {
       "*.css": {
