@@ -31,7 +31,7 @@ export function MaterialBands({ categories }: { categories: Category[] }) {
                 src={category.image}
                 alt=""
                 fill
-                preload={index < 3}
+                loading="eager"
                 sizes="(min-width: 768px) 30vw, 33vw"
                 className="object-cover"
               />
