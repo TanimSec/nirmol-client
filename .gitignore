@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original footage, the site uses the strips in src/assets/belts
+/public/Videos/
