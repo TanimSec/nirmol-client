@@ -188,6 +188,22 @@
   animation: band-photo 900ms var(--ease-out-expo) backwards;
 }
 
+.belt-strip {
+  transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .belt-strip {
+    animation: belt-strip linear infinite;
+  }
+}
+
+@keyframes belt-strip {
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+
 @keyframes band-line {
   from {
     transform: scaleX(0);
