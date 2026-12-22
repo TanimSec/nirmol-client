@@ -50,7 +50,7 @@ export function Awareness() {
             <li key={habit.title} className="grid grid-cols-[auto_1fr] gap-x-5 py-7">
               <span
                 aria-hidden="true"
-                className="mt-2 h-3 w-9 rounded-full ring-2 ring-white/80"
+                className="mt-2 h-3 w-9 rounded-full border border-white/70"
                 style={{ background: streamVar(habit.stream) }}
               />
               <div>
