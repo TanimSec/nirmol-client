@@ -8,8 +8,8 @@ export const site = {
   phone: "+880 1873-921034",
   address: "Dhaka, Bangladesh",
   social: [
-    { name: "Facebook", href: "https://www.facebook.com" },
-    { name: "X", href: "https://x.com" },
-    { name: "LinkedIn", href: "https://www.linkedin.com" },
+    { name: "Facebook", href: "https://www.facebook.com/nirmolrecycling" },
+    { name: "X", href: "https://x.com/nirmolrecycling" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/company/nirmolrecycling" },
   ],
 } as const;
