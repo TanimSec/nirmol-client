@@ -3,11 +3,13 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { homeFor, type CurrentUser, type Role } from "@/types/user";
-import { auth } from "./auth";
+import { auth, connectAuthDb } from "./auth";
 
 /** Reads the request, so every caller must sit behind Suspense. */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const requestHeaders = await headers();
+  await connectAuthDb();
+  const session = await auth.api.getSession({ headers: requestHeaders });
   if (!session || session.user.status !== "ACTIVE") return null;
   const { id, name, email, image, phone, role, mustChangePassword } = session.user;
   return {

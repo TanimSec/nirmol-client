@@ -13,6 +13,12 @@ const client = (store.mongoClient ??= new MongoClient(env.MONGODB_URI, {
   serverSelectionTimeoutMS: 8000,
 }));
 
+/**
+ * Await this before using auth. After one failed connection the driver answers every query with
+ * "Topology is closed" until connect() is called again. It returns at once when already connected.
+ */
+export const connectAuthDb = () => client.connect();
+
 const invalid = (message: string) => new APIError("BAD_REQUEST", { message });
 
 /** The fields must match nirmol-server/src/lib/auth.ts, which creates staff accounts. */
