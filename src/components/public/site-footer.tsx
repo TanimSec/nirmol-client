@@ -34,7 +34,7 @@ export function SiteFooter({ categories }: { categories: Category[] }) {
                   href={profile.href}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Nirmol on ${profile.name}`}
+                  aria-label={profile.name}
                   className="grid size-11 place-items-center rounded-lg transition-colors hover:text-forest"
                 >
                   <SocialIcon name={profile.name} />
